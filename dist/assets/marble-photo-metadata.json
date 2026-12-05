@@ -1,0 +1,836 @@
+{
+ "hinweis": "Alle Murmeltexturen stammen aus gemeinfreien Fotografien (CC0, PxHere). Ausschnitt in Pixeln des Originalfotos (x, y, Breite, Höhe). Glanzlichter wurden entfernt, damit das Spiel die Beleuchtung einheitlich neu berechnen kann. Farben wurden nicht umgefärbt.",
+ "atlas": {
+  "datei": "marbles.jpg",
+  "kachel": 256,
+  "spalten": 8
+ },
+ "murmeln": [
+  {
+   "id": 0,
+   "name": "Bennington Blau",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    750,
+    372,
+    331,
+    331
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.22,
+   "kern": 1.0
+  },
+  {
+   "id": 1,
+   "name": "Bandachat",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1837,
+    250,
+    318,
+    318
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.45,
+   "kern": 1.0
+  },
+  {
+   "id": 2,
+   "name": "Antik Grün Weiß",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1039,
+    1350,
+    248,
+    248
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.6,
+   "kern": 1.0
+  },
+  {
+   "id": 3,
+   "name": "Petrol Krakelee",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    557,
+    944,
+    245,
+    245
+   ],
+   "transparenz": 0.1,
+   "glanz": 0.7,
+   "kern": 0.9
+  },
+  {
+   "id": 4,
+   "name": "Antik Rot Blau Weiß",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1149,
+    1588,
+    275,
+    275
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.6,
+   "kern": 1.0
+  },
+  {
+   "id": 5,
+   "name": "Terrakotta",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2263,
+    595,
+    234,
+    234
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.08,
+   "kern": 1.0
+  },
+  {
+   "id": 6,
+   "name": "Antik Violett Rot",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1118,
+    834,
+    275,
+    275
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.5,
+   "kern": 1.0
+  },
+  {
+   "id": 7,
+   "name": "Marine Weiß",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    265,
+    791,
+    238,
+    238
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.85,
+   "kern": 1.0
+  },
+  {
+   "id": 8,
+   "name": "Blau Weiß Schwarz Wirbel",
+   "quelle": "https://pxhere.com/en/photo/909331",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-bead-toy-material-jewellery-art-marbles-marble-balls-glass-ball-glass-marbles-jewelry-making-fashion-accessory-909331.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3631,
+    1221,
+    590,
+    590
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 9,
+   "name": "Orange Fahne",
+   "quelle": "https://pxhere.com/en/photo/909331",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-bead-toy-material-jewellery-art-marbles-marble-balls-glass-ball-glass-marbles-jewelry-making-fashion-accessory-909331.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1386,
+    1581,
+    596,
+    596
+   ],
+   "transparenz": 0.35,
+   "glanz": 1.0,
+   "kern": 0.8
+  },
+  {
+   "id": 10,
+   "name": "Zwiebelhaut",
+   "quelle": "https://pxhere.com/en/photo/909331",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-bead-toy-material-jewellery-art-marbles-marble-balls-glass-ball-glass-marbles-jewelry-making-fashion-accessory-909331.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2748,
+    722,
+    556,
+    556
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 11,
+   "name": "Trikolore Gelb Weiß Rot",
+   "quelle": "https://pxhere.com/en/photo/747478",
+   "original": "https://get.pxhere.com/photo/glass-food-color-blue-toy-childhood-ball-toys-marbles-marble-collectibles-shooters-billiard-ball-747478.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1688,
+    1488,
+    534,
+    534
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 12,
+   "name": "Dottergelb",
+   "quelle": "https://pxhere.com/en/photo/747478",
+   "original": "https://get.pxhere.com/photo/glass-food-color-blue-toy-childhood-ball-toys-marbles-marble-collectibles-shooters-billiard-ball-747478.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    559,
+    792,
+    512,
+    512
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 13,
+   "name": "Weiß mit Orangebändern",
+   "quelle": "https://pxhere.com/en/photo/902655",
+   "original": "https://get.pxhere.com/photo/glass-food-color-child-colorful-material-marbles-marble-balls-glass-ball-about-902655.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    742,
+    1826,
+    906,
+    906
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 14,
+   "name": "Hellblau mit Braunband",
+   "quelle": "https://pxhere.com/en/photo/495337",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-yellow-bead-art-marbles-balls-children-toys-about-glass-marbles-jewelry-making-fashion-accessory-495337.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1175,
+    162,
+    420,
+    420
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 15,
+   "name": "Gelb mit Orangeringen",
+   "quelle": "https://pxhere.com/en/photo/495337",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-yellow-bead-art-marbles-balls-children-toys-about-glass-marbles-jewelry-making-fashion-accessory-495337.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    291,
+    2080,
+    530,
+    530
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 16,
+   "name": "Orange gestreift",
+   "quelle": "https://pxhere.com/en/photo/495337",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-yellow-bead-art-marbles-balls-children-toys-about-glass-marbles-jewelry-making-fashion-accessory-495337.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1499,
+    2385,
+    475,
+    475
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 17,
+   "name": "Klarglas Rot Gelb Bänder",
+   "quelle": "https://pxhere.com/en/photo/495337",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-yellow-bead-art-marbles-balls-children-toys-about-glass-marbles-jewelry-making-fashion-accessory-495337.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1545,
+    1367,
+    487,
+    487
+   ],
+   "transparenz": 0.45,
+   "glanz": 1.0,
+   "kern": 0.78
+  },
+  {
+   "id": 18,
+   "name": "Bernstein Blaufäden",
+   "quelle": "https://pxhere.com/en/photo/495337",
+   "original": "https://get.pxhere.com/photo/glass-color-colorful-yellow-bead-art-marbles-balls-children-toys-about-glass-marbles-jewelry-making-fashion-accessory-495337.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2692,
+    1413,
+    438,
+    438
+   ],
+   "transparenz": 0.35,
+   "glanz": 1.0,
+   "kern": 0.78
+  },
+  {
+   "id": 19,
+   "name": "Katzenauge Gelb",
+   "quelle": "https://pxhere.com/en/photo/623938",
+   "original": "https://get.pxhere.com/photo/glass-green-color-blue-bead-toy-material-art-marble-games-bowls-glass-marbles-623938.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    333,
+    793,
+    621,
+    621
+   ],
+   "transparenz": 0.8,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 20,
+   "name": "Mondstein",
+   "quelle": "https://pxhere.com/en/photo/623938",
+   "original": "https://get.pxhere.com/photo/glass-green-color-blue-bead-toy-material-art-marble-games-bowls-glass-marbles-623938.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    935,
+    948,
+    610,
+    610
+   ],
+   "transparenz": 0.15,
+   "glanz": 1.0,
+   "kern": 0.92
+  },
+  {
+   "id": 21,
+   "name": "Kobaltglas",
+   "quelle": "https://pxhere.com/en/photo/1228108",
+   "original": "https://get.pxhere.com/photo/glass-collection-color-macro-blue-colorful-yellow-bead-circle-jewellery-kids-art-marbles-crystal-games-gemstone-cobalt-blue-fashion-accessory-play-round-1228108.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    355,
+    315,
+    613,
+    613
+   ],
+   "transparenz": 0.5,
+   "glanz": 1.0,
+   "kern": 0.8
+  },
+  {
+   "id": 22,
+   "name": "Bernsteinglas",
+   "quelle": "https://pxhere.com/en/photo/1228108",
+   "original": "https://get.pxhere.com/photo/glass-collection-color-macro-blue-colorful-yellow-bead-circle-jewellery-kids-art-marbles-crystal-games-gemstone-cobalt-blue-fashion-accessory-play-round-1228108.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1361,
+    899,
+    782,
+    782
+   ],
+   "transparenz": 0.5,
+   "glanz": 1.0,
+   "kern": 0.8
+  },
+  {
+   "id": 23,
+   "name": "Katzenauge Rot Grün",
+   "quelle": "https://pxhere.com/en/photo/1382863",
+   "original": "https://get.pxhere.com/photo/play-glass-color-child-colorful-bead-toy-material-product-jewellery-art-toys-roll-marbles-marble-crystal-balls-glass-ball-children-toys-glass-marbles-children's-fashion-accessory-1382863.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1480,
+    985,
+    684,
+    684
+   ],
+   "transparenz": 0.8,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 24,
+   "name": "Katzenauge Gelb Blau",
+   "quelle": "https://pxhere.com/en/photo/1382863",
+   "original": "https://get.pxhere.com/photo/play-glass-color-child-colorful-bead-toy-material-product-jewellery-art-toys-roll-marbles-marble-crystal-balls-glass-ball-children-toys-glass-marbles-children's-fashion-accessory-1382863.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2305,
+    557,
+    681,
+    681
+   ],
+   "transparenz": 0.8,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 25,
+   "name": "Antik Rot Weiß",
+   "quelle": "https://pxhere.com/en/photo/768450",
+   "original": "https://get.pxhere.com/photo/vintage-antique-glass-old-pebble-bead-material-jewellery-art-toys-marbles-found-gemstone-jewelry-making-fashion-accessory-768450.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1084,
+    536,
+    287,
+    287
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.55,
+   "kern": 1.0
+  },
+  {
+   "id": 26,
+   "name": "Milchweiß",
+   "quelle": "https://pxhere.com/en/photo/1208778",
+   "original": "https://get.pxhere.com/photo/glass-green-color-blue-bead-material-cob-jewellery-kids-art-children-ball-toys-marbles-marble-sphere-gemstone-macro-photography-glass-marbles-fashion-accessory-cats-eye-1208778.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    876,
+    1667,
+    592,
+    592
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 27,
+   "name": "Ton Rot",
+   "quelle": "https://pxhere.com/en/photo/1129332",
+   "original": "https://get.pxhere.com/photo/play-child-bead-necklace-jewellery-art-children-toys-roll-marbles-balls-glass-marbles-jewelry-making-children's-fashion-accessory-distributed-1129332.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    958,
+    1893,
+    389,
+    389
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.12,
+   "kern": 1.0
+  },
+  {
+   "id": 28,
+   "name": "Ton Blau",
+   "quelle": "https://pxhere.com/en/photo/1129332",
+   "original": "https://get.pxhere.com/photo/play-child-bead-necklace-jewellery-art-children-toys-roll-marbles-balls-glass-marbles-jewelry-making-children's-fashion-accessory-distributed-1129332.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    994,
+    2290,
+    391,
+    391
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.12,
+   "kern": 1.0
+  },
+  {
+   "id": 29,
+   "name": "Konfetti",
+   "quelle": "https://pxhere.com/en/photo/596139",
+   "original": "https://get.pxhere.com/photo/glass-heart-colorful-bead-necklace-bracelet-jewellery-art-roll-marbles-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-596139.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    882,
+    1224,
+    468,
+    468
+   ],
+   "transparenz": 0.75,
+   "glanz": 1.0,
+   "kern": 0.75
+  },
+  {
+   "id": 30,
+   "name": "Schwarz gesprenkelt",
+   "quelle": "https://pxhere.com/en/photo/596139",
+   "original": "https://get.pxhere.com/photo/glass-heart-colorful-bead-necklace-bracelet-jewellery-art-roll-marbles-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-596139.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2772,
+    1182,
+    404,
+    404
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 31,
+   "name": "Creme Blau Orange Wirbel",
+   "quelle": "https://pxhere.com/en/photo/596139",
+   "original": "https://get.pxhere.com/photo/glass-heart-colorful-bead-necklace-bracelet-jewellery-art-roll-marbles-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-596139.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1654,
+    702,
+    396,
+    396
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 32,
+   "name": "Katzenauge Hellblau",
+   "quelle": "https://pxhere.com/en/photo/976147",
+   "original": "https://get.pxhere.com/photo/game-play-round-glass-blue-playing-bead-toy-material-jewellery-kids-children-fun-ball-marbles-marble-sphere-balls-6-six-gemstone-playtime-cobalt-blue-fashion-accessory-body-jewelry-976147.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    404,
+    1415,
+    991,
+    991
+   ],
+   "transparenz": 0.75,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 33,
+   "name": "Flamme",
+   "quelle": "https://pxhere.com/en/photo/1195165",
+   "original": "https://get.pxhere.com/photo/group-play-glass-meeting-green-color-bead-toy-material-arrangement-jewellery-art-elements-toys-marbles-marble-balls-organize-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-1195165.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1174,
+    917,
+    1799,
+    1799
+   ],
+   "transparenz": 0.7,
+   "glanz": 1.0,
+   "kern": 0.74
+  },
+  {
+   "id": 34,
+   "name": "Grün Weiß",
+   "quelle": "https://pxhere.com/en/photo/1195171",
+   "original": "https://get.pxhere.com/photo/group-play-glass-meeting-color-bead-toy-material-arrangement-jewellery-art-elements-toys-marbles-marble-balls-organize-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-1195171.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3032,
+    756,
+    680,
+    680
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 35,
+   "name": "Rubinglas",
+   "quelle": "https://pxhere.com/en/photo/1079365",
+   "original": "https://get.pxhere.com/photo/white-round-glass-stone-jar-clear-food-green-red-collection-produce-color-smooth-colorful-yellow-bead-transparent-art-container-bright-marbles-marble-spill-chaos-shiny-macro-photography-jewelry-making-1079365.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2826,
+    2008,
+    356,
+    356
+   ],
+   "transparenz": 0.5,
+   "glanz": 1.0,
+   "kern": 0.8
+  },
+  {
+   "id": 36,
+   "name": "Türkis",
+   "quelle": "https://pxhere.com/en/photo/1079365",
+   "original": "https://get.pxhere.com/photo/white-round-glass-stone-jar-clear-food-green-red-collection-produce-color-smooth-colorful-yellow-bead-transparent-art-container-bright-marbles-marble-spill-chaos-shiny-macro-photography-jewelry-making-1079365.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3122,
+    1819,
+    319,
+    319
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 37,
+   "name": "Katzenauge Petrol",
+   "quelle": "https://pxhere.com/en/photo/1292542",
+   "original": "https://get.pxhere.com/photo/play-retro-round-glass-green-playing-bead-material-jewellery-kids-art-children-colors-fun-earrings-toys-marbles-marble-sphere-balls-colored-games-gemstone-fashion-accessory-1292542.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1231,
+    903,
+    1021,
+    1021
+   ],
+   "transparenz": 0.7,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 38,
+   "name": "Petrol mit Luftblasen",
+   "quelle": "https://pxhere.com/en/photo/1292542",
+   "original": "https://get.pxhere.com/photo/play-retro-round-glass-green-playing-bead-material-jewellery-kids-art-children-colors-fun-earrings-toys-marbles-marble-sphere-balls-colored-games-gemstone-fashion-accessory-1292542.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2872,
+    855,
+    1045,
+    1045
+   ],
+   "transparenz": 0.6,
+   "glanz": 1.0,
+   "kern": 0.74
+  },
+  {
+   "id": 39,
+   "name": "Katzenauge Rot",
+   "quelle": "https://pxhere.com/en/photo/596142",
+   "original": "https://get.pxhere.com/photo/glass-green-colorful-bead-material-jewellery-roll-marbles-marble-about-easter-egg-glass-marbles-glaskugeln-fashion-accessory-596142.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2848,
+    1574,
+    798,
+    798
+   ],
+   "transparenz": 0.75,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 40,
+   "name": "Bernstein Rotfahne",
+   "quelle": "https://pxhere.com/en/photo/1271974",
+   "original": "https://get.pxhere.com/photo/photography-play-glass-red-color-black-arrangement-close-up-transparent-jewellery-toys-marbles-organ-balls-macro-photography-about-s-w-glass-marbles-color-key-glaskugeln-fashion-accessory-scrooge-1271974.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3018,
+    1094,
+    1292,
+    1292
+   ],
+   "transparenz": 0.55,
+   "glanz": 1.0,
+   "kern": 0.76
+  },
+  {
+   "id": 41,
+   "name": "Limette",
+   "quelle": "https://pxhere.com/en/photo/109587",
+   "original": "https://get.pxhere.com/photo/play-round-glass-dslr-green-colourful-color-canon-playing-colorful-bead-toy-material-globe-jewellery-art-eos-700d-ball-toys-roll-marbles-marble-rolling-fashion-accessory-109587.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2580,
+    1342,
+    971,
+    971
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 42,
+   "name": "Himmelblau",
+   "quelle": "https://pxhere.com/en/photo/109587",
+   "original": "https://get.pxhere.com/photo/play-round-glass-dslr-green-colourful-color-canon-playing-colorful-bead-toy-material-globe-jewellery-art-eos-700d-ball-toys-roll-marbles-marble-rolling-fashion-accessory-109587.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    4026,
+    2632,
+    556,
+    556
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 43,
+   "name": "Schwarz mit Rotband",
+   "quelle": "https://pxhere.com/en/photo/109587",
+   "original": "https://get.pxhere.com/photo/play-round-glass-dslr-green-colourful-color-canon-playing-colorful-bead-toy-material-globe-jewellery-art-eos-700d-ball-toys-roll-marbles-marble-rolling-fashion-accessory-109587.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1662,
+    1468,
+    852,
+    852
+   ],
+   "transparenz": 0.05,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 44,
+   "name": "Granit",
+   "quelle": "https://pxhere.com/en/photo/109587",
+   "original": "https://get.pxhere.com/photo/play-round-glass-dslr-green-colourful-color-canon-playing-colorful-bead-toy-material-globe-jewellery-art-eos-700d-ball-toys-roll-marbles-marble-rolling-fashion-accessory-109587.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2192,
+    2403,
+    881,
+    881
+   ],
+   "transparenz": 0.0,
+   "glanz": 0.1,
+   "kern": 1.0
+  },
+  {
+   "id": 45,
+   "name": "Orange Weiß",
+   "quelle": "https://pxhere.com/en/photo/109587",
+   "original": "https://get.pxhere.com/photo/play-round-glass-dslr-green-colourful-color-canon-playing-colorful-bead-toy-material-globe-jewellery-art-eos-700d-ball-toys-roll-marbles-marble-rolling-fashion-accessory-109587.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3672,
+    1256,
+    377,
+    377
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 46,
+   "name": "Weiß mit Farbtupfen",
+   "quelle": "https://pxhere.com/en/photo/1195171",
+   "original": "https://get.pxhere.com/photo/group-play-glass-meeting-color-bead-toy-material-arrangement-jewellery-art-elements-toys-marbles-marble-balls-organize-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-1195171.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    60,
+    696,
+    631,
+    631
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 47,
+   "name": "Katzenauge Grün",
+   "quelle": "https://pxhere.com/en/photo/596142",
+   "original": "https://get.pxhere.com/photo/glass-green-colorful-bead-material-jewellery-roll-marbles-marble-about-easter-egg-glass-marbles-glaskugeln-fashion-accessory-596142.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3713,
+    1561,
+    815,
+    815
+   ],
+   "transparenz": 0.8,
+   "glanz": 1.0,
+   "kern": 0.72
+  }
+ ],
+ "umgebungen": [
+  {
+   "datei": "env_studio_small_09.png",
+   "quelle": "https://polyhaven.com/a/studio_small_09",
+   "autor": "Sergej Majboroda",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "env_photo_studio_loft_hall.png",
+   "quelle": "https://polyhaven.com/a/photo_studio_loft_hall",
+   "autor": "Sergej Majboroda",
+   "lizenz": "CC0 1.0"
+  }
+ ],
+ "oberflaechen": [
+  {
+   "datei": "surf_poly_wool_herringbone.jpg",
+   "quelle": "https://polyhaven.com/a/poly_wool_herringbone",
+   "autor": "colormass, Rico Cilliers",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "surf_scuba_suede.jpg",
+   "quelle": "https://polyhaven.com/a/scuba_suede",
+   "autor": "colormass, Rico Cilliers",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "surf_wood_table_worn.jpg",
+   "quelle": "https://polyhaven.com/a/wood_table_worn",
+   "autor": "Dimitrios Savva, Rico Cilliers",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "surf_white_oak_veneer.jpg",
+   "quelle": "https://polyhaven.com/a/white_oak_veneer",
+   "autor": "Jenelle van Heerden",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "surf_brown_leather.jpg",
+   "quelle": "https://polyhaven.com/a/brown_leather",
+   "autor": "Rob Tuytel",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "surf_velour_velvet.jpg",
+   "quelle": "https://polyhaven.com/a/velour_velvet",
+   "autor": "colormass, Rico Cilliers",
+   "lizenz": "CC0 1.0"
+  },
+  {
+   "datei": "rail.jpg",
+   "quelle": "https://polyhaven.com/a/black_painted_planks",
+   "autor": "Dimitrios Savva",
+   "lizenz": "CC0 1.0"
+  }
+ ]
+}
