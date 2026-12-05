@@ -2,6 +2,8 @@
 
 Bubble Shooter mit fotografierten Glasmurmeln, Physik und prozeduralen Karten. Dritte Fassung des Projekts Bubble Marbles.
 
+**Online spielen:** https://muhsam23.github.io/Marble-Shooter/
+
 ## Offline spielen
 
 Das Repository herunterladen und **Start_Offline.html** im Browser öffnen. Fotos, Physik und Ton sind in dieser Datei eingebettet. Installation und Internetverbindung sind nicht nötig. Der Browser muss WebGL beherrschen, das ist bei allen aktuellen Geräten der Fall.
