@@ -3,7 +3,8 @@
  "atlas": {
   "datei": "marbles.jpg",
   "kachel": 256,
-  "spalten": 8
+  "spalten": 8,
+  "zeilen": 16
  },
  "murmeln": [
   {
@@ -773,6 +774,326 @@
    "transparenz": 0.8,
    "glanz": 1.0,
    "kern": 0.72
+  },
+  {
+   "id": 48,
+   "name": "Porzellan Rotschlinge",
+   "quelle": "https://pxhere.com/en/photo/1129809",
+   "original": "https://get.pxhere.com/photo/group-petal-crowd-ear-pink-bead-material-jewellery-art-team-earrings-marbles-marble-pearl-leadership-leader-gemstone-chief-jewelry-making-fashion-accessory-body-jewelry-1129809.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3361,
+    1902,
+    400,
+    400
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 49,
+   "name": "Porzellan Schwarzschlinge",
+   "quelle": "https://pxhere.com/en/photo/1129809",
+   "original": "https://get.pxhere.com/photo/group-petal-crowd-ear-pink-bead-material-jewellery-art-team-earrings-marbles-marble-pearl-leadership-leader-gemstone-chief-jewelry-making-fashion-accessory-body-jewelry-1129809.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    714,
+    1680,
+    392,
+    392
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 50,
+   "name": "Porzellan Rotflügel",
+   "quelle": "https://pxhere.com/en/photo/1129809",
+   "original": "https://get.pxhere.com/photo/group-petal-crowd-ear-pink-bead-material-jewellery-art-team-earrings-marbles-marble-pearl-leadership-leader-gemstone-chief-jewelry-making-fashion-accessory-body-jewelry-1129809.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1512,
+    1032,
+    330,
+    330
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 51,
+   "name": "Klarglas Rotzunge",
+   "quelle": "https://pxhere.com/en/photo/1129809",
+   "original": "https://get.pxhere.com/photo/group-petal-crowd-ear-pink-bead-material-jewellery-art-team-earrings-marbles-marble-pearl-leadership-leader-gemstone-chief-jewelry-making-fashion-accessory-body-jewelry-1129809.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2460,
+    1697,
+    428,
+    428
+   ],
+   "transparenz": 0.7,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 52,
+   "name": "Saphir",
+   "quelle": "https://pxhere.com/en/photo/815069",
+   "original": "https://get.pxhere.com/photo/game-play-leaf-glass-green-color-child-blue-circle-toys-marbles-shape-fashion-accessory-outdoor-play-815069.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2559,
+    1073,
+    515,
+    515
+   ],
+   "transparenz": 0.45,
+   "glanz": 1.0,
+   "kern": 0.8
+  },
+  {
+   "id": 53,
+   "name": "Blau Rotfaden",
+   "quelle": "https://pxhere.com/en/photo/815069",
+   "original": "https://get.pxhere.com/photo/game-play-leaf-glass-green-color-child-blue-circle-toys-marbles-shape-fashion-accessory-outdoor-play-815069.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1428,
+    430,
+    331,
+    331
+   ],
+   "transparenz": 0.2,
+   "glanz": 1.0,
+   "kern": 0.92
+  },
+  {
+   "id": 54,
+   "name": "Weltkugel",
+   "quelle": "https://pxhere.com/en/photo/1052399",
+   "original": "https://get.pxhere.com/photo/play-round-glass-balloon-food-green-color-blue-colorful-toy-earth-ball-marbles-marble-balls-1052399.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1228,
+    616,
+    650,
+    650
+   ],
+   "transparenz": 0.4,
+   "glanz": 1.0,
+   "kern": 0.82
+  },
+  {
+   "id": 55,
+   "name": "Signalrot",
+   "quelle": "https://pxhere.com/en/photo/1052399",
+   "original": "https://get.pxhere.com/photo/play-round-glass-balloon-food-green-color-blue-colorful-toy-earth-ball-marbles-marble-balls-1052399.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    621,
+    1817,
+    464,
+    464
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 56,
+   "name": "Ultramarin",
+   "quelle": "https://pxhere.com/en/photo/1052399",
+   "original": "https://get.pxhere.com/photo/play-round-glass-balloon-food-green-color-blue-colorful-toy-earth-ball-marbles-marble-balls-1052399.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1155,
+    1610,
+    438,
+    438
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 57,
+   "name": "Zitronengelb",
+   "quelle": "https://pxhere.com/en/photo/1052399",
+   "original": "https://get.pxhere.com/photo/play-round-glass-balloon-food-green-color-blue-colorful-toy-earth-ball-marbles-marble-balls-1052399.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    902,
+    1244,
+    379,
+    379
+   ],
+   "transparenz": 0.0,
+   "glanz": 1.0,
+   "kern": 1.0
+  },
+  {
+   "id": 58,
+   "name": "Lachsflamme",
+   "quelle": "https://pxhere.com/en/photo/596140",
+   "original": "https://get.pxhere.com/photo/hand-glass-colorful-close-up-roll-marbles-marble-shape-glass-ball-macro-photography-about-glass-marbles-596140.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3240,
+    1371,
+    1131,
+    1131
+   ],
+   "transparenz": 0.55,
+   "glanz": 1.0,
+   "kern": 0.76
+  },
+  {
+   "id": 59,
+   "name": "Nachtblau",
+   "quelle": "https://pxhere.com/en/photo/596138",
+   "original": "https://get.pxhere.com/photo/glass-green-blue-colorful-bead-toy-material-jewellery-art-ball-roll-marbles-marble-sphere-shape-gemstone-macro-photography-about-glass-marbles-glaskugeln-jewelry-making-fashion-accessory-596138.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2197,
+    1076,
+    1121,
+    1121
+   ],
+   "transparenz": 0.4,
+   "glanz": 1.0,
+   "kern": 0.82
+  },
+  {
+   "id": 60,
+   "name": "Regenbogen Katzenauge",
+   "quelle": "https://pxhere.com/en/photo/1163432",
+   "original": "https://get.pxhere.com/photo/glass-food-green-color-bead-material-close-up-art-ball-marbles-marble-macro-photography-1163432.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1212,
+    812,
+    1135,
+    1135
+   ],
+   "transparenz": 0.8,
+   "glanz": 1.0,
+   "kern": 0.72
+  },
+  {
+   "id": 61,
+   "name": "Rauchquarz",
+   "quelle": "https://pxhere.com/en/photo/1195164",
+   "original": "https://get.pxhere.com/photo/group-play-glass-meeting-food-green-color-bead-arrangement-jewellery-elements-toys-marbles-sphere-balls-shape-jade-gemstone-organize-about-glass-marbles-glaskugeln-fashion-accessory-1195164.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1817,
+    997,
+    1027,
+    1027
+   ],
+   "transparenz": 0.5,
+   "glanz": 1.0,
+   "kern": 0.8
+  },
+  {
+   "id": 62,
+   "name": "Blasenblau",
+   "quelle": "https://pxhere.com/en/photo/1115920",
+   "original": "https://get.pxhere.com/photo/game-play-retro-round-glass-blue-playing-colorful-bead-toy-material-jewellery-kids-70s-children-fun-ball-marbles-marble-sphere-school-balls-6-six-games-break-time-playtime-80s-fashion-accessory-body-jewelry-ball-games-1115920.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    798,
+    2114,
+    1015,
+    1015
+   ],
+   "transparenz": 0.7,
+   "glanz": 1.0,
+   "kern": 0.74
+  },
+  {
+   "id": 63,
+   "name": "Petrol Gelbband",
+   "quelle": "https://pxhere.com/en/photo/1115920",
+   "original": "https://get.pxhere.com/photo/game-play-retro-round-glass-blue-playing-colorful-bead-toy-material-jewellery-kids-70s-children-fun-ball-marbles-marble-sphere-school-balls-6-six-games-break-time-playtime-80s-fashion-accessory-body-jewelry-ball-games-1115920.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    2745,
+    1656,
+    976,
+    976
+   ],
+   "transparenz": 0.6,
+   "glanz": 1.0,
+   "kern": 0.76
+  },
+  {
+   "id": 64,
+   "name": "Kobalt Kupferfaden",
+   "quelle": "https://pxhere.com/en/photo/1115920",
+   "original": "https://get.pxhere.com/photo/game-play-retro-round-glass-blue-playing-colorful-bead-toy-material-jewellery-kids-70s-children-fun-ball-marbles-marble-sphere-school-balls-6-six-games-break-time-playtime-80s-fashion-accessory-body-jewelry-ball-games-1115920.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    3722,
+    1378,
+    921,
+    921
+   ],
+   "transparenz": 0.6,
+   "glanz": 1.0,
+   "kern": 0.76
+  },
+  {
+   "id": 65,
+   "name": "Hellblau Kobaltzunge",
+   "quelle": "https://pxhere.com/en/photo/1115920",
+   "original": "https://get.pxhere.com/photo/game-play-retro-round-glass-blue-playing-colorful-bead-toy-material-jewellery-kids-70s-children-fun-ball-marbles-marble-sphere-school-balls-6-six-games-break-time-playtime-80s-fashion-accessory-body-jewelry-ball-games-1115920.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1192,
+    737,
+    892,
+    892
+   ],
+   "transparenz": 0.7,
+   "glanz": 1.0,
+   "kern": 0.74
+  },
+  {
+   "id": 66,
+   "name": "Hellblau Orangegrün",
+   "quelle": "https://pxhere.com/en/photo/1115920",
+   "original": "https://get.pxhere.com/photo/game-play-retro-round-glass-blue-playing-colorful-bead-toy-material-jewellery-kids-70s-children-fun-ball-marbles-marble-sphere-school-balls-6-six-games-break-time-playtime-80s-fashion-accessory-body-jewelry-ball-games-1115920.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1560,
+    1599,
+    890,
+    890
+   ],
+   "transparenz": 0.7,
+   "glanz": 1.0,
+   "kern": 0.74
+  },
+  {
+   "id": 67,
+   "name": "Porzellan Braunwirbel",
+   "quelle": "https://pxhere.com/en/photo/489849",
+   "original": "https://get.pxhere.com/photo/food-produce-pebble-colorful-bead-material-seashell-jewellery-art-toys-marbles-about-glass-marbles-blaut-ne-jewelry-making-fashion-accessory-489849.jpg",
+   "lizenz": "CC0 1.0",
+   "ausschnitt": [
+    1949,
+    2494,
+    656,
+    656
+   ],
+   "transparenz": 0.1,
+   "glanz": 1.0,
+   "kern": 0.95
   }
  ],
  "umgebungen": [

@@ -52,9 +52,9 @@ test('levels are procedural: type counts vary, everything hangs from the ceiling
  assert.ok(paints.size>=5,'many colour patterns');
 });
 
-test('the marble pool holds 48 photographed types plus the steel ball',()=>{
+test('the marble pool holds 68 photographed types plus the steel ball',()=>{
  const g=loadGame();
- assert.equal(g.MARBLES.length,48);assert.equal(g.STEEL,48);
+ assert.equal(g.MARBLES.length,68);assert.equal(g.STEEL,68);
  const picked=g.pickTypes(10);assert.equal(new Set(picked).size,10);
 });
 
