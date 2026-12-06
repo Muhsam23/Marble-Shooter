@@ -13,7 +13,7 @@ const source=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).jo
 function loadGame(seed=43121){
  let hook;
  const noop=()=>{};
- const element=()=>({width:864,height:1360,clientWidth:432,clientHeight:680,style:{},textContent:'',parentElement:{clientWidth:432,clientHeight:680,getBoundingClientRect:()=>({left:0,top:0,width:432,height:680})},addEventListener:noop,setAttribute:noop,focus:noop,getBoundingClientRect:()=>({left:0,top:0,width:432,height:680}),getContext:()=>null,setPointerCapture:noop});
+ const element=()=>({width:864,height:1360,clientWidth:432,clientHeight:680,style:{},textContent:'',parentElement:{clientWidth:432,clientHeight:680,getBoundingClientRect:()=>({left:0,top:0,width:432,height:680})},addEventListener:noop,attrs:{},setAttribute(k,v){this.attrs[k]=String(v)},classList:{set:new Set(),toggle(c,f){f?this.set.add(c):this.set.delete(c)},contains(c){return this.set.has(c)}},focus:noop,getBoundingClientRect:()=>({left:0,top:0,width:432,height:680}),getContext:()=>null,setPointerCapture:noop});
  const elements=new Map(),storage=new Map();
  const sandbox={document:{hidden:false,getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id)},addEventListener:noop},
   navigator:{vibrate:noop},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))},
@@ -26,6 +26,7 @@ function loadGame(seed=43121){
  vm.runInContext(source,context,{filename:'dist/index.html'});
  assert.ok(hook,'test hook');
  hook.startLevel();hook.finishIntro();
+ hook.elements=elements;hook.storage=storage;
  return hook;
 }
 function board(g,rows,type=0){g.clearGrid();g.set({parity:0,state:'playing',combo:0,misses:5});for(const [r,c,t] of rows)g.addCell(r,c,t??type)}
@@ -167,4 +168,16 @@ test('miss budget grows with the number of types and assist stays bounded',()=>{
  const g=loadGame();
  for(let level=1;level<40;level++)for(let n=4;n<=10;n++){const r=g.levelRules(level,n);assert.ok(r.missBudget>=4&&r.missBudget<=8);assert.ok(r.assist>.7&&r.assist<=.97);assert.ok(r.rowsMin>=5&&r.rowsMax<=11&&r.typesMax<=10)}
  assert.ok(g.levelRules(3,9).missBudget>g.levelRules(3,5).missBudget);
+});
+
+test('the speaker button switches the sound and remembers it',()=>{
+ const g=loadGame();
+ const b=g.elements.get('snd');
+ assert.ok(b,'the button exists');
+ assert.equal(g.isMuted(),false);assert.equal(b.classList.contains('off'),false);assert.equal(b.attrs['aria-label'],'Ton aus');
+ g.setMuted(true);
+ assert.equal(g.isMuted(),true);assert.equal(b.classList.contains('off'),true);assert.equal(b.attrs['aria-pressed'],'false');
+ assert.equal(JSON.parse(g.storage.get('bubble-marbles-v3')).muted,true,'stored for the next visit');
+ g.setMuted(false);
+ assert.equal(JSON.parse(g.storage.get('bubble-marbles-v3')).muted,false);
 });

@@ -17,6 +17,7 @@ Am Bildschirm stehen nur Level und Punktestand. Alles Weitere läuft ohne Anzeig
 - Nach einigen Schüssen ohne Treffer rückt oben eine Reihe nach. Kurz davor beginnen die Murmeln leicht zu zittern.
 - Erreichen die Murmeln den Bereich vor der Abschussmurmel, stürzt das Feld ein und das Level beginnt mit dem Punktestand vom Levelanfang neu.
 - Tastatur: Pfeil links und rechts zielen, Leertaste schießt, P pausiert, M schaltet den Ton.
+- Das Lautsprechersymbol rechts oben neben dem Punktestand schaltet den Ton ein und aus. Die Einstellung bleibt gespeichert.
 - Finger oder Maus etwa zwei Sekunden auf der oberen Leiste halten: Neustart bei Level 1.
 
 Level und Punktestand werden lokal gespeichert, soweit der Browser das erlaubt.
@@ -43,7 +44,7 @@ Level und Punktestand werden lokal gespeichert, soweit der Browser das erlaubt.
 - `dist/index.html`: editierbare Spielquelle mit externen Bildern. Wegen der Sicherheitsregeln für WebGL muss diese Fassung über einen lokalen Webserver laufen, zum Beispiel `python3 -m http.server` im Ordner `dist`.
 - `dist/assets/`: Murmelatlas, Tischoberflächen, Umgebungsbilder, Planck.js und `marble-photo-metadata.json` mit Quelle und Ausschnitt jeder Murmel.
 - `dist/credits.html`: Quellen und Lizenzen.
-- `tests/game.test.cjs`: 13 Prüfungen der Spielregeln, der Kartenerzeugung, der Bruchgeometrie und der Physik. Aufruf: `node --test tests/game.test.cjs`.
+- `tests/game.test.cjs`: 14 Prüfungen der Spielregeln, der Kartenerzeugung, der Bruchgeometrie, der Physik und des Tonschalters. Aufruf: `node --test tests/game.test.cjs`.
 - `scripts/package-offline.py`: baut `Start_Offline.html` neu aus `dist/index.html`. Mit einem Zielpfad als Argument entsteht zusätzlich die ZIP.
 
 ## Quellen und Lizenzen

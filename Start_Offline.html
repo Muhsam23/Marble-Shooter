@@ -12,11 +12,16 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 .field{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 canvas{display:block;touch-action:none;outline:none}
 .hud{position:absolute;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;color:#efece4;opacity:.8;font:500 10px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.11em;font-variant-numeric:tabular-nums}
+.hud .r{display:flex;align-items:center;gap:.6em}
+#snd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;margin:-.8em -.8em -.8em 0;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#snd svg{width:1.45em;height:1.45em;display:block;overflow:visible}
+#snd .x{display:none}#snd.off .w{display:none}#snd.off .x{display:inline}
+#snd:focus-visible{outline:1px solid currentColor;outline-offset:-.5em;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="app"><div class="field"><canvas id="game" tabindex="0" aria-label="Marble Shooter Spielfeld"></canvas><div class="hud" id="hud"><span id="level"></span><span id="score"></span></div></div></main>
+<main class="app"><div class="field"><canvas id="game" tabindex="0" aria-label="Marble Shooter Spielfeld"></canvas><div class="hud" id="hud"><span id="level"></span><span class="r"><span id="score"></span><button id="snd" type="button" aria-label="Ton aus" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.2h3.6L11.6 5v14l-4.5-4.2H3.5z" fill="currentColor" stroke="none"/><path class="w" d="M15.2 9.1a4.1 4.1 0 0 1 0 5.8M18.1 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg></button></span></div></div></main>
 <script>(function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,(function(exports2){"use strict";
 /**
  * Planck.js v1.4.2
@@ -940,12 +945,18 @@ canvas.addEventListener('pointercancel',()=>{aiming=false;pointer=null});
 canvas.addEventListener('lostpointercapture',()=>{aiming=false;pointer=null});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
+ if(e.target===$('snd')&&(e.code==='Space'||e.code==='Enter'))return;
  if(e.code==='KeyP'||e.code==='Escape'){paused=!paused;last=performance.now();return}
- if(e.code==='KeyM'){muted=!muted;if(master)master.gain.value=muted?0:.55;if(!muted)initAudio();write('bubble-marbles-v3',{level,score:levelStart.score,muted});return}
+ if(e.code==='KeyM'){setMuted(!muted);return}
  if(state!=='playing'||paused)return;
  if(['ArrowLeft','ArrowRight','Space','Enter'].includes(e.code)){e.preventDefault();initAudio();if(e.code==='ArrowLeft')aim=Math.max(-Math.PI+.17,aim-.03);else if(e.code==='ArrowRight')aim=Math.min(-.17,aim+.03);else shoot()}
 });
 let holdTimer=0;
+function soundIcon(){const b=$('snd');if(!b)return;b.classList.toggle('off',muted);b.setAttribute('aria-pressed',String(!muted));b.setAttribute('aria-label',muted?'Ton an':'Ton aus')}
+function setMuted(m){muted=m;if(master)master.gain.value=muted?0:.55;if(!muted){initAudio();if(audio&&audio.state!=='running')audio.resume().catch(()=>{})}write('bubble-marbles-v3',{level,score:levelStart.score,muted});soundIcon()}
+soundIcon();
+$('snd').addEventListener('pointerdown',e=>e.stopPropagation());
+$('snd').addEventListener('click',e=>{e.stopPropagation();setMuted(!muted)});
 $('hud').addEventListener('pointerdown',()=>{holdTimer=setTimeout(()=>{if(state==='loading')return;level=1;score=0;shownScore=0;startLevel()},1600)});
 for(const ev of ['pointerup','pointercancel','pointerleave'])$('hud').addEventListener(ev,()=>clearTimeout(holdTimer));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){audio?.suspend().catch(()=>{});try{navigator.vibrate?.(0)}catch{}}else if(audio&&!muted)audio.resume().catch(()=>{});last=performance.now()});
@@ -959,7 +970,7 @@ function boot(){
  initWorld();
  const hook=typeof globalThis.__MARBLES_TEST_HOOK__==='function'?globalThis.__MARBLES_TEST_HOOK__:null;
  if(hook){
-  hook({W,H,R,STEEL,MARBLES,levelRules,generateLevel,genShape,keepAttached,paint,pickTypes,typeDistance,trace,cluster,attached,around,pos,cols,voronoiDisc,fractureSeeds,polyArea,simplifyPoly,
+  hook({setMuted,isMuted:()=>muted,W,H,R,STEEL,MARBLES,levelRules,generateLevel,genShape,keepAttached,paint,pickTypes,typeDistance,trace,cluster,attached,around,pos,cols,voronoiDisc,fractureSeeds,polyArea,simplifyPoly,
    startLevel,shoot,settle,step,fixed,addRow,shatter,lose,chooseAmmo,addCell,removeCell,clearGrid,spawnFaller,explode,
    getState:()=>({state,level,score,misses,combo,current,next,shots,cleared,biggest,cells:grid.size,parity,rules,info,fallers:fallers.length,shards:shards.length,sparks:sparks.length,ghosts:ghosts.length,shardBodies,bodies:world.getBodyCount(),clock}),
    getGrid:()=>grid,getFallers:()=>fallers,getShards:()=>shards,getGhosts:()=>ghosts,
