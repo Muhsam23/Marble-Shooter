@@ -133,9 +133,13 @@ function trace(angle){
 }
 
 function levelRules(n,typeCount=6){
- const base=Math.min(11,5+Math.ceil(n*.6));
- return {rowsMin:Math.max(5,base-1),rowsMax:Math.min(11,base+1),typesMin:4,typesMax:Math.min(10,7+Math.floor(n/2)),
-  missBudget:clamp(7-Math.floor((n-1)/3),4,7)+(typeCount>=8?1:0),assist:Math.min(.97,Math.max(.76,.93-(n-1)*.012)+(typeCount>=8?.05:0))};
+ const step=clamp(Math.floor((n-10)/10),0,19);
+ const deep=(step>=5?1:0)+(step>=11?1:0),base=Math.min(11,5+Math.ceil(n*.6))+deep;
+ const miss=step<1?clamp(7-Math.floor((n-1)/3),4,7):step<6?4:step<13?3:2;
+ const help=step<1?Math.max(.76,.93-(n-1)*.012):.76-step*.013;
+ return {step,rowsMin:Math.max(5,base-1),rowsMax:Math.min(11+deep,base+1),typesMin:4,typesMax:Math.min(10,7+Math.floor(n/2)),
+  missBudget:miss+(typeCount>=8?1:0),assist:Math.min(.97,help+(typeCount>=8?.05:0)),scatter:step/19,
+  bombs:n<2?[0,1]:step<5?[0,1,1,1,2,2,3]:step<10?[0,1,1,1,2,2]:step<15?[0,0,1,1,1,2]:[0,0,1,1]};
 }
 
 function typeDistance(a,b){
@@ -182,7 +186,7 @@ function keepAttached(cells){
  return seen;
 }
 const PAINTS=['blobs','blobs','bands','diag','rings','mirror','runs'];
-function paint(cells,n,mode=pick(PAINTS)){
+function paint(cells,n,mode=pick(PAINTS),scatter=0){
  const list=[...cells].map(k=>k.split(',').map(Number)),out=new Map(),xOf=(r,c)=>c+(r%2?.5:0),seq=shuffle(Array.from({length:n},(_,i)=>i));
  const nb=(r,c)=>{const odd=r%2;return [[r,c-1],[r,c+1],[r-1,c+odd-1],[r-1,c+odd],[r+1,c+odd-1],[r+1,c+odd]].filter(([a,b])=>cells.has(key(a,b)))};
  const blobs=only=>{
@@ -201,6 +205,7 @@ function paint(cells,n,mode=pick(PAINTS)){
  else if(mode==='mirror'){blobs(([r,c])=>xOf(r,c)<=5.75);for(const [r,c] of list){const k=key(r,c);if(!out.has(k)){const m=out.get(key(r,(r%2?10:11)-c));out.set(k,m===undefined?irand(0,n-1):m)}}}
  else blobs(()=>true);
  for(const [r,c] of list)if(Math.random()<.07){const q=pick(nb(r,c).concat([[r,c]]));out.set(key(r,c),out.get(key(q[0],q[1])))}
+ for(const [r,c] of list)if(Math.random()<scatter*.14)out.set(key(r,c),irand(0,n-1));
  const count=()=>{const m=new Array(n).fill(0);for(const v of out.values())m[v]++;return m};
  for(let guard=0;guard<400;guard++){
   const m=count(),low=m.findIndex(v=>v<3);if(low<0)break;
@@ -218,9 +223,9 @@ function generateLevel(level,opts={}){
   if(cells.size>=Math.max(30,rows*5.2))break;
  }
  n=clamp(Math.min(n,Math.floor(cells.size/5)),4,10);
- const types=pickTypes(n),painted=paint(cells,n,opts.paint),layout=new Map();
+ const types=pickTypes(n),painted=paint(cells,n,opts.paint,rules.scatter),layout=new Map();
  for(const [k,v] of painted.types)layout.set(k,types[v]);
- const bombs=opts.bombs??(level<2?irand(0,1):pick([0,1,1,1,2,2,3]));
+ const bombs=opts.bombs??pick(rules.bombs);
  const counts=new Map();for(const t of layout.values())counts.set(t,(counts.get(t)||0)+1);
  let maxRow=0;for(const k of layout.keys())maxRow=Math.max(maxRow,+k.split(',')[0]);
  const sites=shuffle([...layout.keys()].filter(k=>{const r=+k.split(',')[0];return r>=Math.floor(maxRow*.35)&&r>0}));

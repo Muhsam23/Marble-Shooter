@@ -181,8 +181,23 @@ test('clearing the board advances the level, losing restores the starting score'
 
 test('miss budget grows with the number of types and assist stays bounded',()=>{
  const g=loadGame();
- for(let level=1;level<40;level++)for(let n=4;n<=10;n++){const r=g.levelRules(level,n);assert.ok(r.missBudget>=4&&r.missBudget<=8);assert.ok(r.assist>.7&&r.assist<=.97);assert.ok(r.rowsMin>=5&&r.rowsMax<=11&&r.typesMax<=10)}
+ for(let level=1;level<120;level++)for(let n=4;n<=10;n++){const r=g.levelRules(level,n);assert.ok(r.missBudget>=2&&r.missBudget<=8);assert.ok(r.assist>=.5&&r.assist<=.97);assert.ok(r.rowsMin>=5&&r.rowsMax<=13&&r.typesMax<=10)}
  assert.ok(g.levelRules(3,9).missBudget>g.levelRules(3,5).missBudget);
+});
+
+test('every tenth level up to 200 gets a little harder, then it stays',()=>{
+ const g=loadGame(),r=l=>g.levelRules(l,6),key=x=>JSON.stringify(x);
+ for(let l=20;l<=200;l+=10){
+  const a=r(l-1),b=r(l);
+  assert.ok(b.assist<a.assist&&b.scatter>a.scatter,'level '+l+' is a step harder');
+  assert.ok(b.missBudget<=a.missBudget&&b.rowsMax>=a.rowsMax,'nothing gets easier at '+l);
+  for(let k=l+1;k<l+10&&k<=200;k++)assert.equal(key({...r(k),rowsMin:0}),key({...b,rowsMin:0}),'steady within the ten '+k);
+ }
+ assert.equal(key(r(200)),key(r(400)),'it levels out at 200');
+ assert.ok(r(200).assist>=.5&&r(200).missBudget>=2&&r(200).rowsMax<=13,'still playable');
+ assert.ok(r(70).missBudget<r(60).missBudget&&r(140).missBudget<r(130).missBudget);
+ assert.ok(r(60).rowsMax>r(50).rowsMax&&r(120).rowsMax>r(110).rowsMax);
+ for(const l of [1,25,60,120,200]){const L=g.generateLevel(l);assert.ok(L.layout.size>=30)}
 });
 
 test('loads flow to the ceiling and the top joints carry everything',()=>{
