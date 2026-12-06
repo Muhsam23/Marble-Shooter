@@ -1,6 +1,6 @@
 """Baut Start_Offline.html aus dist/index.html. Optional entsteht zusätzlich ein ZIP Paket.
 
-Aufruf: python3 scripts/package-offline.py [/absoluter/pfad/Marble_Shooter.zip]
+Aufruf: python3 scripts/package-offline.py [/absoluter/pfad/Marble_Simulator.zip]
 """
 from pathlib import Path
 import base64, json, re, sys, zipfile

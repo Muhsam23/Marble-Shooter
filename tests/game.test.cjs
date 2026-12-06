@@ -10,6 +10,7 @@ const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
 const planckSource=fs.readFileSync(path.join(__dirname,'../dist/assets/planck.min.js'),'utf8');
 const source=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 
+const KEY='bubble-marbles-v3';
 function loadGame(seed=43121){
  let hook;
  const noop=()=>{};
@@ -33,6 +34,18 @@ function board(g,rows,type=0){g.clearGrid();g.set({parity:0,state:'playing',comb
 function run(g,seconds){for(let i=0;i<seconds*60;i++)g.step(1/60)}
 const up=-Math.PI/2;
 
+test('the speaker button switches the sound and remembers it',()=>{
+ const g=loadGame();
+ const b=g.elements.get('snd');
+ assert.ok(b,'the button exists');
+ assert.equal(g.isMuted(),false);assert.equal(b.classList.contains('off'),false);assert.equal(b.attrs['aria-label'],'Ton aus');
+ g.setMuted(true);
+ assert.equal(g.isMuted(),true);assert.equal(b.classList.contains('off'),true);assert.equal(b.attrs['aria-pressed'],'false');
+ assert.equal(JSON.parse(g.storage.get(KEY)).muted,true,'stored for the next visit');
+ g.setMuted(false);
+ assert.equal(JSON.parse(g.storage.get(KEY)).muted,false);assert.equal(b.attrs['aria-label'],'Ton aus');
+});
+
 test('levels are procedural: type counts vary, everything hangs from the ceiling',()=>{
  const g=loadGame(7),counts=new Set(),shapes=new Set(),paints=new Set();
  for(let level=1;level<=14;level++)for(let i=0;i<25;i++){
@@ -55,6 +68,8 @@ test('levels are procedural: type counts vary, everything hangs from the ceiling
 test('the marble pool holds 68 photographed types plus the steel ball',()=>{
  const g=loadGame();
  assert.equal(g.MARBLES.length,68);assert.equal(g.STEEL,68);
+ assert.equal(new Set(g.MARBLES.map(m=>m.name)).size,68,'every type has its own name');
+ assert.ok(!g.MARBLES.some(m=>m.name==='Grasgrün'),'the plain olive type is gone');
  const picked=g.pickTypes(10);assert.equal(new Set(picked).size,10);
 });
 
@@ -170,14 +185,224 @@ test('miss budget grows with the number of types and assist stays bounded',()=>{
  assert.ok(g.levelRules(3,9).missBudget>g.levelRules(3,5).missBudget);
 });
 
-test('the speaker button switches the sound and remembers it',()=>{
+test('loads flow to the ceiling and the top joints carry everything',()=>{
  const g=loadGame();
- const b=g.elements.get('snd');
- assert.ok(b,'the button exists');
- assert.equal(g.isMuted(),false);assert.equal(b.classList.contains('off'),false);assert.equal(b.attrs['aria-label'],'Ton aus');
- g.setMuted(true);
- assert.equal(g.isMuted(),true);assert.equal(b.classList.contains('off'),true);assert.equal(b.attrs['aria-pressed'],'false');
- assert.equal(JSON.parse(g.storage.get('bubble-marbles-v3')).muted,true,'stored for the next visit');
- g.setMuted(false);
- assert.equal(JSON.parse(g.storage.get('bubble-marbles-v3')).muted,false);
+ board(g,[[0,5,2],[1,5,2],[2,5,2],[3,5,2]]);
+ g.computeLoads();
+ const q=(r,c)=>g.getGrid().get(r+','+c);
+ assert.ok(Math.abs(q(0,5).load-4)<1e-9);assert.ok(Math.abs(q(3,5).load-1)<1e-9);
+ board(g,[[0,4,2],[0,5,2],[0,6,2],[0,7,2],[1,5,2],[1,6,2]]);
+ g.computeLoads();
+ let top=0;for(let c=4;c<=7;c++)top+=q(0,c).load;
+ assert.ok(Math.abs(top-6)<1e-9,'total weight arrives at the ceiling');
+ board(g,[[0,5,g.STEEL],[1,5,2]]);g.computeLoads();
+ assert.ok(q(0,5).load>3.9,'steel weighs three marbles');
+});
+
+test('fresh levels stand on their own',()=>{
+ const g=loadGame(77);
+ for(let level=1;level<=30;level++){
+  g.set({level});g.startLevel();g.finishIntro();
+  const n=g.getState().cells;
+  run(g,3);
+  assert.equal(g.getState().cells,n,'no spontaneous collapse in level '+level);
+  for(const q of g.getGrid().values())assert.ok(q.dmg<.01);
+ }
+});
+
+test('an overloaded joint cracks, then breaks and drops what hangs below',()=>{
+ const g=loadGame();
+ board(g,[[0,5,2],[1,5,7],[2,5,7],[2,6,7],[3,5,9],[3,6,9],[4,5,11]]);
+ g.bolster([...g.getGrid().values()]);
+ const top=g.getGrid().get('0,5');
+ top.cap=top.load*.8;
+ run(g,.4);
+ assert.ok(top.dmg>0,'creep damage while overloaded');
+ assert.equal(g.getState().cells,7,'it cracks first and does not snap at once');
+ run(g,1.2);
+ assert.equal(g.getState().cells,0,'the whole hanging bunch came down');
+ assert.equal(g.getState().state,'won','an empty board counts as cleared');
+ assert.ok(g.getState().score>0,'structural drops score');
+});
+
+test('removing supports redistributes load onto the remaining joints',()=>{
+ const g=loadGame();
+ const rows=[];for(let c=3;c<=8;c++)rows.push([0,c,c===3||c===8?4:5]);for(let c=3;c<=7;c++)rows.push([1,c,6]);for(let c=3;c<=8;c++)rows.push([2,c,6]);
+ board(g,rows);g.bolster([...g.getGrid().values()]);
+ const before=g.getGrid().get('0,5').load;
+ g.removeCell(g.getGrid().get('0,4'));g.removeCell(g.getGrid().get('0,6'));g.computeLoads();
+ assert.ok(g.getGrid().get('0,5').load>before*1.3);
+});
+
+test('a steel explosion cracks the neighbourhood and can chain',()=>{
+ const g=loadGame(9);
+ const rows=[];for(let r=0;r<5;r++)for(let c=0;c<(r%2?11:12);c++)rows.push([r,c,(r*5+c)%6]);
+ board(g,rows);g.bolster([...g.getGrid().values()]);
+ const c=g.pos(2,5);g.removeCell(g.getGrid().get('2,5'));g.shatter({x:c.x,y:c.y,t:g.STEEL,q:[0,0,0,1],energy:1600,blast:true});g.explode(c.x,c.y);
+ const hurtCells=[...g.getGrid().values()].filter(q=>q.dmg>.2).length;
+ assert.ok(hurtCells>=6,'cracked neighbours');
+ const n=g.getState().cells;run(g,1.5);
+ assert.ok(g.getState().cells<n,'splinters finish off badly cracked marbles');
+});
+
+test('clay is softer than glass and steel never cracks',()=>{
+ const g=loadGame();
+ const clay=g.MAT.findIndex(m=>m.kind==='clay'),glass=g.MAT.findIndex(m=>m.kind==='glass');
+ assert.ok(clay>=0&&glass>=0);
+ assert.ok(g.MAT[clay].cap<g.MAT[glass].cap);
+ board(g,[[0,2,clay],[0,5,glass],[0,8,g.STEEL]]);
+ const G=g.getGrid();for(const q of G.values())g.hurt(q,.5);
+ assert.ok(G.get('0,5').dmg>G.get('0,2').dmg);assert.equal(G.get('0,8').dmg,0);
+});
+
+test('a splinter hitting a marble cracks it exactly where it struck',()=>{
+ const g=loadGame();
+ board(g,[[0,5,7]]);
+ const q=g.getGrid().get('0,5'),p=g.pos(0,5);
+ const s={t:7,area:180,z:6};
+ g.shardHit(q,s,700,p.x+17,p.y);
+ assert.ok(q.dmg>.05,'damage from a fast splinter');
+ assert.equal(q.imps.length,1);
+ const w=g.qrotV(q.q,q.imps[0].d);
+ assert.ok(w[0]>.6,'the crack sits on the side the splinter came from');
+ const before=q.dmg;g.shardHit(q,{t:7,area:20,z:1},60,p.x-17,p.y);
+ assert.equal(q.dmg,before,'dust does nothing');
+});
+
+test('stacking under a joint until it fails scores nothing and brings a new row',()=>{
+ const g=loadGame();
+ board(g,[[0,5,2],[1,5,7],[2,5,7]]);
+ g.bolster([...g.getGrid().values()]);
+ const top=g.getGrid().get('0,5');top.cap=top.load*1.25;
+ const added=[[3,5],[4,5],[5,5]].map(([r,c])=>{const q=g.addCell(r,c,9);q.shot=true;return q});
+ const score=g.getState().score;
+ run(g,4);
+ const st=g.getState();
+ assert.equal(st.score,score,'no points for a self inflicted collapse');
+ assert.ok(st.cells>=11,'a fresh row slid in');
+});
+
+test('a collapse caused by removing supports scores',()=>{
+ const g=loadGame();
+ board(g,[[0,4,2],[0,5,3],[1,4,7],[1,5,7],[2,4,7],[2,5,7],[3,4,9],[3,5,9]]);
+ g.bolster([...g.getGrid().values()]);
+ const a=g.getGrid().get('0,4');a.cap=a.load*1.6;
+ g.removeCell(g.getGrid().get('0,5'));
+ const score=g.getState().score;
+ run(g,4);
+ assert.ok(g.getState().score>score,'earned collapse gives points');
+});
+
+function flyUntilDone(g,limit=3){for(let i=0;i<limit*120&&g.getFlight();i++)g.fixed(1/120)}
+
+test('the launch solver hits the pointed spot on a curved path',()=>{
+ const g=loadGame(),V=g.launchSpeed(),G=g.SHOT_G,S={x:216,y:g.H-60};
+ for(const T of [{x:80,y:120},{x:216,y:60},{x:390,y:300},{x:150,y:400}]){
+  const d=g.solveLaunch(S.x,S.y,T.x,T.y,V,G);
+  let x=S.x,y=S.y,vx=d[0]*V,vy=d[1]*V,best=1e9;
+  for(let i=0;i<20000;i++){const h=1/20000;vy+=G*h;x+=vx*h;y+=vy*h;best=Math.min(best,Math.hypot(x-T.x,y-T.y))}
+  assert.ok(best<1.5,'passes through the target');
+  assert.ok(Math.abs(Math.atan2(d[1],d[0]))!==Math.abs(Math.atan2(T.y-S.y,T.x-S.x))||T.x===S.x,'aims above the target to beat gravity');
+ }
+});
+
+test('a direct hit sticks and settles into the pocket right where it touched',()=>{
+ const g=loadGame();
+ board(g,[[0,5,3]]);
+ const p=g.pos(0,5);
+ g.launch(p.x+4,p.y+180,0,-1500,9);
+ let maxMove=0,last=null;
+ for(let i=0;i<240&&g.getFlight();i++){const f=g.getFlight();if(f.phase==='settle'&&!last)last={x:f.x,y:f.y};g.fixed(1/120)}
+ const added=[...g.getGrid().values()].find(q=>q.t===9);
+ assert.ok(added,'the marble joined the structure');
+ const a=g.pos(added.r,added.c);
+ assert.ok(Math.hypot(a.x-last.x,a.y-last.y)<g.R*1.1,'only a short roll into the pocket, no pull across the board');
+ assert.equal(g.getState().shotBounces,0);
+});
+
+test('a glancing hit bounces off and keeps rolling',()=>{
+ const g=loadGame();
+ board(g,[[0,5,3],[0,6,3]]);
+ const p=g.pos(0,5),b0=g.getState().shotBounces;
+ g.launch(p.x-30,p.y+260,0,-1500,9);
+ for(let i=0;i<30;i++)g.fixed(1/120);
+ assert.ok(g.getState().shotBounces>b0,'deflected');
+ const f=g.getFlight();
+ if(f)assert.ok(Math.abs(f.vx)>150,'moving sideways after the deflection');
+});
+
+test('side rails reflect the marble',()=>{
+ const g=loadGame();
+ board(g,[]);
+ g.launch(100,500,-1400,-900,9);
+ let minX=1e9,turned=false;
+ for(let i=0;i<120&&g.getFlight();i++){g.fixed(1/120);const f=g.getFlight();if(!f)break;minX=Math.min(minX,f.x);if(f.vx>0)turned=true}
+ assert.ok(turned,'bounced off the left rail');
+ assert.ok(minX>=28.9,'never inside the rail');
+});
+
+test('a marble that rolls back down is lost, breaks at the rail and costs a shot',()=>{
+ const g=loadGame();
+ board(g,[[0,5,3]]);
+ const m0=g.getState().misses;
+ g.launch(300,g.H-200,0,300,9);
+ flyUntilDone(g);
+ assert.equal(g.getFlight(),null);
+ assert.equal(g.getState().misses,m0-1);
+ assert.equal(g.getState().fallers,1,'it rolls on as a loose marble');
+ run(g,5);
+ assert.equal(g.getState().fallers,0,'and breaks at the bottom rail');
+});
+
+test('a hard bounce shakes and cracks the struck marble',()=>{
+ const g=loadGame();
+ board(g,[[0,5,3]]);
+ const q=g.getGrid().get('0,5'),p=g.pos(0,5);
+ g.launch(p.x-22,p.y+60,0,-2400,9);
+ for(let i=0;i<20;i++)g.fixed(1/120);
+ assert.ok(q.dmg>0&&q.imps.length>0,'crack where it was struck');
+});
+
+test('splinters from one burst crack fresh neighbours but cannot shatter them',()=>{
+ const g=loadGame(5);
+ const rows=[];for(let r=0;r<5;r++)for(let c=0;c<(r%2?11:12);c++)rows.push([r,c,(r*5+c)%6]);
+ board(g,rows);g.bolster([...g.getGrid().values()]);
+ const c=g.pos(2,5),q=g.getGrid().get('2,5');g.removeCell(q);
+ for(let i=0;i<3;i++)g.shatter({x:c.x+i*.5,y:c.y,t:q.t,q:[0,0,0,1],energy:900});
+ const n=g.getState().cells;run(g,.5);
+ const cracked=[...g.getGrid().values()].filter(m=>m.dmg>.03).length;
+ assert.ok(cracked>=2,'neighbours show splinter damage');
+ assert.equal(g.getState().cells,n,'no chain reaction from a single burst');
+ assert.ok(Math.max(...[...g.getGrid().values()].map(m=>m.dmg))<=.31,'damage per burst is limited');
+});
+
+test('a self inflicted collapse brings mixed rows until the front is back where it broke off',()=>{
+ const g=loadGame();
+ board(g,[[0,5,2],[1,5,7],[2,5,7]]);
+ g.bolster([...g.getGrid().values()]);
+ const top=g.getGrid().get('1,5');top.cap=top.load*1.25;
+ for(const [r,c] of [[3,5],[4,5],[5,5]]){const q=g.addCell(r,c,9);q.shot=true}
+ g.computeLoads();
+ const front=g.pos(5,5).y,score=g.getState().score;
+ run(g,2);
+ assert.ok(!g.getGrid().has('5,5'),'the bunch came down');
+ run(g,6);
+ assert.equal(g.getPenalty(),null,'rows stopped coming');
+ let low=0,rows=new Set();for(const q of g.getGrid().values()){low=Math.max(low,g.pos(q.r,q.c).y);rows.add(q.r)}
+ assert.ok(low>=front-g.R,'the front reaches the frontmost broken marble again');
+ assert.ok(low<front+2*g.R*1.8,'and not much further');
+ assert.equal(g.getState().score,score,'no points');
+ const top0=[...g.getGrid().values()].filter(q=>q.r===0).map(q=>q.t);
+ assert.ok(new Set(top0).size>=2,'rows are mixed');
+});
+
+test('an earned collapse brings no penalty rows',()=>{
+ const g=loadGame();
+ board(g,[[0,4,2],[0,5,3],[1,4,7],[1,5,7],[2,4,7],[2,5,7],[3,4,9],[3,5,9]]);
+ g.bolster([...g.getGrid().values()]);
+ const a=g.getGrid().get('0,4');a.cap=a.load*1.6;
+ g.removeCell(g.getGrid().get('0,5'));
+ run(g,1.2);
+ assert.equal(g.getPenalty(),null);
+ assert.equal(g.getState().state,'won','the board was cleared and nothing grew back');
 });

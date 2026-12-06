@@ -1,52 +1,42 @@
 # Marble Shooter
 
-Bubble Shooter mit fotografierten Glasmurmeln, Physik und prozeduralen Karten. Dritte Fassung des Projekts Bubble Marbles.
+Bubble Shooter mit fotografierten Glasmurmeln, in dem die hängenden Murmeln eine Statik haben. Marble Shooter und Marble Simulator sind dasselbe Spiel unter zwei Adressen. Wer schon gespielt hat, behält Level und Punktestand.
 
 **Online spielen:** https://muhsam23.github.io/Marble-Shooter/
 
 ## Offline spielen
 
-Das Repository herunterladen und **Start_Offline.html** im Browser öffnen. Fotos, Physik und Ton sind in dieser Datei eingebettet. Installation und Internetverbindung sind nicht nötig. Der Browser muss WebGL beherrschen, das ist bei allen aktuellen Geräten der Fall.
+Das Repository herunterladen und **Start_Offline.html** im Browser öffnen. Fotos, Physik und Ton sind in dieser Datei eingebettet.
 
 ## Steuerung
 
-Mit Finger oder Maus auf das Ziel zeigen und loslassen. Die Murmel fliegt in diese Richtung und prallt an den Seitenbanden ab. Mindestens drei gleiche Murmeln verbinden. Was den Halt zur oberen Bande verliert, rollt den Tisch hinunter und zerspringt an der unteren Bande. Die Stahlkugel sprengt bei Berührung ihre Nachbarn.
+Mit Finger oder Maus auf die Stelle zeigen, die man treffen will, und loslassen. Mindestens drei gleiche Murmeln verbinden. Die Stahlkugel sprengt bei Berührung ihre Nachbarn. Tastatur: Pfeil links und rechts zielen, Leertaste schießt, P pausiert, M schaltet den Ton. Das Lautsprechersymbol rechts oben neben dem Punktestand schaltet den Ton ebenfalls ein und aus, die Einstellung bleibt gespeichert. Zwei Sekunden auf der oberen Leiste halten startet bei Level 1 neu.
 
-Am Bildschirm stehen nur Level und Punktestand. Alles Weitere läuft ohne Anzeige:
+## Physik
 
-- Nach einigen Schüssen ohne Treffer rückt oben eine Reihe nach. Kurz davor beginnen die Murmeln leicht zu zittern.
-- Erreichen die Murmeln den Bereich vor der Abschussmurmel, stürzt das Feld ein und das Level beginnt mit dem Punktestand vom Levelanfang neu.
-- Tastatur: Pfeil links und rechts zielen, Leertaste schießt, P pausiert, M schaltet den Ton.
-- Das Lautsprechersymbol rechts oben neben dem Punktestand schaltet den Ton ein und aus. Die Einstellung bleibt gespeichert.
-- Finger oder Maus etwa zwei Sekunden auf der oberen Leiste halten: Neustart bei Level 1.
+**Die geschossene Murmel.** Sie läuft wie ein echter Körper über den geneigten Tisch, wird also bergauf langsamer und beschreibt bei schrägen Schüssen einen leichten Bogen. Man zeigt einfach auf die Stelle, die man treffen will, die Abschussrichtung wird so berechnet, dass die Murmel dort durchläuft. Sie prallt von den Seitenbanden ab, stößt fallende Murmeln an und wird von ihnen abgelenkt. Trifft sie eine hängende Murmel, entscheidet der Aufprall: Bei einem ausreichend direkten Treffer bleibt sie haften und rollt das kurze Stück in die Mulde zwischen den Nachbarn. Bei einem schnellen, streifenden Treffer prallt sie ab, verliert Schwung und läuft weiter, bis sie irgendwo haften bleibt. Rollt sie zurück den Tisch hinunter, ist der Schuss verloren: Sie zerspringt an der unteren Bande und zählt als Fehlschuss. Jeder Aufprall erschüttert und beschädigt die getroffene Murmel je nach Wucht.
 
-Level und Punktestand werden lokal gespeichert, soweit der Browser das erlaubt.
+**Tragfähigkeit.** Jede Murmel trägt das Gewicht aller Murmeln, die über sie an der oberen Bande hängen. Die Last fließt über die Nachbarn nach oben, senkrechte Verbindungen tragen dabei mehr als seitliche. Wer Stützen wegschießt, verlagert die Last auf die verbliebenen Verbindungen. Jede Verbindung hat etwa die doppelte Reserve dessen, was sie zu Beginn trägt. Ein einzelnes Loch hält die Traube deshalb meist aus, erst ein echter Hals reißt. Eine überlastete Verbindung bricht nie schlagartig: Sie knackt, die Sprünge an der Stelle, an der die Murmel hängt, wachsen und blitzen auf, und erst nach etwa einer Sekunde reißt sie. Alles, was darunter hängt, fällt herunter. Frisch erzeugte Karten sind immer stabil.
 
-## Was sich gegenüber Version 2 geändert hat
+**Wer den Einsturz verursacht.** Das Spiel merkt sich, ob eine Verbindung durch Wegschießen, Sprengen oder Treffer überlastet wurde oder nur durch Murmeln, die man unten angehängt hat. Ein verdienter Einsturz zählt wie ein normaler Abwurf. Bricht eine Traube dagegen nur unter dem Gewicht angehängter Murmeln, folgt eine Strafe: Es gibt keine Punkte, die Kombo verfällt, es dröhnt dumpf, und dann schieben sich so lange neue, bunt gemischte Reihen von oben herein, bis die vorderste Murmel des Feldes wieder so weit unten hängt wie die vorderste abgebrochene Murmel. Der Boden, den der Einsturz freigemacht hat, ist damit verloren, und es hängen mehr Murmeln im Feld als vorher.
 
-**Oberfläche.** Keine Ziellinie, keine Kreise, keine Hinweise, keine Menüs, keine Schaltflächen. Das Spiel startet sofort.
+**Schadensmodell.** Schaden entsteht nur durch echte Treffer: durch den Einschlag der geschossenen Murmel, durch herabfallende Murmeln, durch die Druckwelle der Stahlkugel und vor allem durch Splitter. Splitter fliegen physikalisch, prallen an hängenden Murmeln ab und richten Schaden nach ihrer Bewegungsenergie an. Große, schnelle Splitter treffen hart, Staub richtet nichts an. Jeder Treffer hinterlässt genau an der Einschlagstelle einen Sprungstern mit kurzem Aufblitzen, abplatzenden Glaskrümeln und einem Klirren. Mehrere Treffer ergeben mehrere Sterne, die mit dem Schaden wachsen und sich mit der Murmel mitdrehen. Kurz vor dem Bruch wird Glas milchig und von feinen Sprüngen durchzogen. Ab vollem Schaden zerbricht die Murmel unabhängig von der Farbe, und zwar vom größten Sprung aus. Ihre Splitter treffen wieder die Nachbarn. Die Splitter eines einzelnen Bruchs können eine heile Murmel aber nur anknacksen und nicht zerschlagen. Zerbrechen kann sie erst, wenn sie schon vorher Sprünge hatte, sodass keine Kettenreaktion ohne erkennbaren Anlass durch das Feld läuft. Nur die Splitter der Stahlkugel sind stark genug, um auch heile Murmeln in der Nähe zu zerlegen.
 
-**Darstellung.** Das Spiel rendert mit WebGL. Jede Murmel ist eine echte Kugel, auf der das Foto liegt. Sie rollt und dreht sich räumlich. Licht, Spiegelung der Studiofenster, Fresnel Glanz, Schlagschatten und der farbige Lichtfleck hinter durchsichtigem Glas werden berechnet. Klare Murmeln zeigen den Tisch gebrochen und kopfstehend durch das Glas. Der Tisch besteht aus fotografierten Oberflächen im richtigen Maßstab und wechselt mit Licht und Lichtrichtung von Level zu Level.
+**Murmeln.** 68 Murmeltypen aus 28 gemeinfreien Fotografien: antike Porzellanmurmeln mit Schlingen, Katzenaugen, Klarglas, Rauchquarz, deckende Einfarbige, Ton und mehr. Wie viele Typen auf einer Karte vorkommen, wird zufällig bestimmt.
 
-**Murmeln.** 68 Typen aus 28 gemeinfreien Fotografien, dazu die Stahlkugel. Es sind dieselben Typen wie im Marble Simulator. Pro Karte wird zufällig bestimmt, wie viele Typen vorkommen (4 bis 10, die Obergrenze wächst in den ersten Leveln von 7 auf 10 und richtet sich nach der Kartengröße). Die Auswahl achtet darauf, dass sich die Typen einer Karte gut unterscheiden. Jede Murmel liegt in einer eigenen zufälligen Drehlage.
+**Materialien.** Tonmurmeln sind leichter und tragen weniger, zerbröseln dumpf in viele matte Stücke und springen kaum. Glasmurmeln splittern wie bisher. Die Stahlkugel wiegt so viel wie drei Glasmurmeln, belastet ihre Aufhängung entsprechend und bekommt keine Risse.
 
-**Physik.** Planck.js (Box2D) rechnet mit 120 Schritten pro Sekunde. Der Tisch ist wie ein Flippertisch geneigt, die Schwerkraft entspricht einer 16 mm Murmel auf rund 6,5 Grad Gefälle. Herabrollende Murmeln stoßen aneinander, an hängenden Murmeln und an den Banden. Jede Murmel hat eine eigene Bruchfestigkeit, Stöße summieren sich zu Schaden. Die hängenden Murmeln sind elastisch gekoppelt und federn bei Einschlägen und Brüchen sichtbar nach.
-
-**Scherben.** Jeder Bruch wird neu berechnet. Die Bruchlinien entstehen als Voronoi Zerlegung der Kugel um den Einschlagpunkt, in drei Bruchbildern (gleichmäßig, um den Einschlag verdichtet, strahlenförmig) und mit 2 bis 20 Stücken je nach Wucht. Die Stücke tragen genau ihren Teil des Fotos, haben sichtbare Glasdicke, springen kurz hoch, klirren beim Aufkommen, rutschen mit Reibung den Tisch hinunter, prallen an Murmeln ab und verschwinden unter der unteren Bande.
-
-**Karten.** Zehn Grundformen (voll, Vorhänge, Schale, Bogen, Höhlen, Trauben, Keil, Zickzack, Säulen, Inseln), wahlweise gespiegelt, kombiniert mit sechs Farbmustern (Flecken, Bänder, Diagonalen, Ringe, Spiegelung, Läufe). Reihenzahl und Anzahl der Stahlkugeln sind zufällig.
-
-**Ton.** Aufgenommener Glasbruch mit wechselnder Tonhöhe, dazu im Browser erzeugtes Klacken der Murmeln, Klirren der Scherben und Stöße an den Banden, ausgelöst durch die Physik.
+**Reibung.** Jede Tischoberfläche hat ihre eigene Reibung. Auf Samt und Wollstoff bleiben Scherben und Murmeln schnell liegen, auf Holz rutschen sie weit.
 
 ## Inhalt
 
 - `Start_Offline.html`: vollständiges Spiel in einer Datei.
-- `dist/index.html`: editierbare Spielquelle mit externen Bildern. Wegen der Sicherheitsregeln für WebGL muss diese Fassung über einen lokalen Webserver laufen, zum Beispiel `python3 -m http.server` im Ordner `dist`.
-- `dist/assets/`: Murmelatlas, Tischoberflächen, Umgebungsbilder, Planck.js und `marble-photo-metadata.json` mit Quelle und Ausschnitt jeder Murmel.
+- `dist/index.html`: editierbare Spielquelle mit externen Bildern, läuft über einen lokalen Webserver, zum Beispiel `python3 -m http.server` im Ordner `dist`.
+- `dist/assets/`: Murmelatlas, Oberflächen, Umgebungsbilder, Planck.js und Metadaten der Fotos.
 - `dist/credits.html`: Quellen und Lizenzen.
-- `tests/game.test.cjs`: 14 Prüfungen der Spielregeln, der Kartenerzeugung, der Bruchgeometrie, der Physik und des Tonschalters. Aufruf: `node --test tests/game.test.cjs`.
-- `scripts/package-offline.py`: baut `Start_Offline.html` neu aus `dist/index.html`. Mit einem Zielpfad als Argument entsteht zusätzlich die ZIP.
+- `tests/game.test.cjs`: 32 Prüfungen der Regeln, der Kartenerzeugung, der Schussphysik, der Lastverteilung, des Schadensmodells, der Verursacherregel, der Strafreihen, der Materialien und des Tonschalters. Aufruf: `node --test tests/game.test.cjs`.
+- `scripts/package-offline.py`: baut `Start_Offline.html` neu aus `dist/index.html`, mit Zielpfad als Argument zusätzlich die ZIP.
 
 ## Quellen und Lizenzen
 
-Murmelfotos: PxHere, CC0. Oberflächen und Studioumgebungen: Poly Haven, CC0. Glasbruch: ZXAudiocraft, CC0. Physik: Planck.js, MIT Lizenz. Einzelnachweise stehen in `dist/credits.html` und in der Metadatendatei.
+Murmelfotos: PxHere, CC0. Oberflächen und Studioumgebungen: Poly Haven, CC0. Glasbruch: ZXAudiocraft, CC0. Physik: Planck.js, MIT Lizenz. Einzelnachweise in `dist/credits.html`.
